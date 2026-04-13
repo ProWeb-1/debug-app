@@ -1,0 +1,139 @@
+
+
+:root {
+  --bg:        #0C0C1A;
+  --surface:   #13132A;
+  --card:      #1E1E30;
+  --hover:     #252540;
+  --selected:  #172040;
+  --border:    rgba(255, 255, 255, 0.07);
+  --border-em: rgba(255, 255, 255, 0.14);
+  --t1:        #E0E0F4;
+  --t2:        #8080A8;
+  --t3:        #4A4A68;
+  --blue:      #5090F8;
+  --purple:    #9B7FE0;
+  --green:     #48C878;
+  --amber:     #E8A030;
+  --red:       #E05858;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbars ─────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+/* ── Form elements ──────────────────────────────── */
+input, textarea, select {
+  background: #141428;
+  color: var(--t1);
+  border: 0.5px solid var(--border-em);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: rgba(80, 144, 248, 0.5);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--t3);
+}
+select option {
+  background: #141428;
+  color: var(--t1);
+}
+
+/* ── Buttons ────────────────────────────────────── */
+button { cursor: pointer; font-family: inherit; }
+
+/* ── Issue cards ────────────────────────────────── */
+.issue-card {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+  margin-bottom: 5px;
+}
+.issue-card:hover { background: var(--hover); }
+.issue-card.selected {
+  border-left: 2px solid var(--blue);
+  padding-left: 10px;
+  background: var(--selected);
+}
+
+/* ── Badges ─────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 0.5px solid;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* ── Code / monospace blocks ────────────────────── */
+.code-block {
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  font-size: 12px;
+  background: #111120;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 0.5px solid var(--border-em);
+  color: #A8BEFF;
+  line-height: 1.6;
+  word-break: break-all;
+  margin-bottom: 10px;
+}
+
+/* ── Section labels ─────────────────────────────── */
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--t2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+/* ── Field label / value ────────────────────────── */
+.field-label { font-size: 12px; color: var(--t2); margin: 0 0 3px; }
+.field-value { font-size: 13px; color: #C8C8E8; margin: 0 0 12px; }
+
+/* ── Panel card ─────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* ── Divider ────────────────────────────────────── */
+.divider { border: none; border-top: 0.5px solid var(--border); margin: 14px 0; }
+
+/* ── Loading skeleton ───────────────────────────── */
+@keyframes shimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+.skeleton {
+  background: var(--card);
+  border-radius: 6px;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
